@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- 알림 권한(안드 13+) + 정확 알람(안드 12+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,6 +16,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Moring_Voca">
+
+        <!-- 런처 액티비티(기존) -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -18,10 +25,28 @@
             android:theme="@style/Theme.Moring_Voca">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+        <!-- 알람이 울릴 때 전체 화면으로 뜨는 액티비티 -->
+        <activity
+            android:name=".alarm.AlarmActivity"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.Moring_Voca" />
+
+        <activity
+            android:name=".quiz.QuizActivity"
+            android:exported="false" />
+
+        <!-- 지정한 시간에 호출될 리시버(액티비티를 띄움) -->
+        <receiver
+            android:name=".alarm.AlarmReceiver"
+            android:exported="false" />
+
+
+
+    </application>
 </manifest>
