@@ -19,6 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Moring_Voca"
+rootProject.name = "MorningVoca"
 include(":app")
- 
